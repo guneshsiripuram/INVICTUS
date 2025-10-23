@@ -21,9 +21,9 @@ serve(async (req) => {
       );
     }
 
-    const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
-    if (!LOVABLE_API_KEY) {
-      console.error("LOVABLE_API_KEY not found");
+    const INVICTUS_API_KEY = Deno.env.get("INVICTUS_API_KEY");
+    if (!INVICTUS_API_KEY) {
+      console.error("INVICTUS_API_KEY not found");
       return new Response(
         JSON.stringify({ error: "AI service not configured" }),
         { status: 500, headers: { ...corsHeaders, "Content-Type": "application/json" } }
@@ -75,12 +75,12 @@ Return ONLY valid JSON in this exact structure:
   }
 }`;
 
-    console.log("Calling Lovable AI...");
+    console.log("Calling Invictus AI...");
     
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch("https://ai.gateway.invictus.dev/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${INVICTUS_API_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
